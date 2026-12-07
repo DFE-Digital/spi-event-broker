@@ -99,6 +99,7 @@
       },
       "properties": {
         "supportsHttpsTrafficOnly": true,
+        "minimumTlsVersion": "TLS1_2",
         "encryption": {
           "services": {
             "file": {
