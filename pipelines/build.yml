@@ -17,21 +17,16 @@ variables:
   buildPlatform: 'any cpu'
 
 steps:
-  - task: NuGetToolInstaller@1
-    displayName: 'Use NuGet 6.4.0'
-    inputs:
-      versionSpec: '6.4.0'
-
   - task: UseDotNet@2
     displayName: 'Use dotnet 6'
     inputs:
      version: '6.0.x'
 
-  - task: NuGetCommand@2
+  - task: DotNetCoreCLI@2
     displayName: 'Restore NuGet Packages'
     inputs:
       command: 'restore'
-      restoreSolution: '**/*.sln'
+      projects: '**/*.sln'
       feedsToUse: 'select'
       vstsFeed: 'c5095ddb-6433-4990-a3a5-1df8a78b1302/$(FeedSecret)'
 
